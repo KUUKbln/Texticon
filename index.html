@@ -511,7 +511,8 @@ function drawIcon(canvas,size=1024){
  // Die Glyphen bleiben innerhalb der jeweiligen Zelle.
  const fontSize=cell*0.88;
 
- ctx.font="400 "+fontSize+"px monospace";
+ //ctx.font="400 "+fontSize+"px monospace";
+ ctx.font="400 "+fontSize+"px 'Courier New', monospace";
  ctx.textAlign="center";
  ctx.textBaseline="middle";
  ctx.fillStyle=fg;
@@ -524,12 +525,11 @@ function drawIcon(canvas,size=1024){
    // Leerzeichen werden als leere Zellen erhalten.
    if(char===" ")continue;
 
-   ctx.fillText(
-    char,
-    x*cell+cell/2,
-    y*cell+cell/2,
-    cell*0.96
-   );
+ctx.fillText(
+ char,
+ x*cell+cell/2,
+ y*cell+cell/2
+);
   }
  }
 
