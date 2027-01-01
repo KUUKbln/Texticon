@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="type icons">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>copy / type icons</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --bg:#000;
+ --fg:#fff;
+ --line:#fff;
+ --muted:#888;
+ --safe-bottom:env(safe-area-inset-bottom,0px);
+ --safe-top:env(safe-area-inset-top,0px);
+}
+
+html,body{
+ margin:0;
+ width:100%;
+ min-height:100%;
+ background:var(--bg);
+ color:var(--fg);
+ font-family:Arial,sans-serif;
+}
+
+body{
+ padding:var(--safe-top) 12px var(--safe-bottom);
+}
+
+button,input,textarea{
+ font:inherit;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border:2px solid white;
+ padding:13px;
+ margin:10px 0 18px;
+}
+
+.logo{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.version{
+ font-size:10px;
+ color:#aaa;
+}
+
+h2{
+ font-size:13px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin:20px 0 10px;
+}
+
+textarea{
+ display:block;
+ width:100%;
+ height:145px;
+ resize:vertical;
+ padding:13px;
+ background:#000;
+ color:#fff;
+ border:2px solid #fff;
+ border-radius:0;
+ font-family:monospace;
+ font-size:20px;
+ line-height:1.35;
+ white-space:pre;
+ tab-size:4;
+ outline:none;
+}
+
+textarea:focus{
+ border-color:#aaa;
+}
+
+.info{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ font-size:11px;
+ color:#aaa;
+ margin-top:7px;
+}
+
+.controls{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:15px 0;
+}
+
+button{
+ background:#000;
+ color:#fff;
+ border:2px solid #fff;
+ padding:12px 15px;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+ min-height:44px;
+}
+
+button:active{
+ background:#fff;
+ color:#000;
+}
+
+button.primary{
+ background:#fff;
+ color:#000;
+}
+
+button:disabled{
+ opacity:.4;
+}
+
+.colorButton{
+ width:45px;
+ height:45px;
+ padding:4px;
+ flex-shrink:0;
+}
+
+#colorSwatch{
+ width:100%;
+ height:100%;
+ background:#fff;
+ border:1px solid #777;
+}
+
+#colorInput{
+ position:absolute;
+ width:1px;
+ height:1px;
+ opacity:0;
+ pointer-events:none;
+}
+
+.spacer{flex:1}
+
+#previewIcon{
+ width:100%;
+ max-width:280px;
+ aspect-ratio:1;
+ display:block;
+ border-radius:22%;
+}
+
+.previewWrap{
+ display:flex;
+ justify-content:center;
+ padding:20px 0;
+}
+
+#gridInfo{
+ font-size:11px;
+ color:#aaa;
+ text-align:center;
+ margin-top:8px;
+}
+
+.phone{
+ width:100%;
+ max-width:360px;
+ margin:20px auto;
+ padding:22px 17px 25px;
+ border:2px solid #555;
+ border-radius:34px;
+ background:#171717;
+}
+
+.phoneTop{
+ text-align:center;
+ font-size:11px;
+ margin-bottom:25px;
+ color:#fff;
+}
+
+.phoneGrid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:17px 12px;
+}
+
+.app{
+ min-width:0;
+ text-align:center;
+}
+
+.app canvas{
+ width:100%;
+ aspect-ratio:1;
+ display:block;
+ border-radius:23%;
+}
+
+.app span{
+ display:block;
+ font-size:9px;
+ margin-top:5px;
+ color:#fff;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+
+.dummy{
+ width:100%;
+ aspect-ratio:1;
+ border-radius:23%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:25px;
+ font-weight:bold;
+}
+
+.d1{background:#e8e8e8;color:#111}
+.d2{background:#526c91;color:white}
+.d3{background:#e0b84c;color:#111}
+.d4{background:#b66e70;color:white}
+.d5{background:#477a65;color:white}
+.d6{background:#ddd;color:#333}
+.d7{background:#303030;color:white}
+.d8{background:#eee;color:#222}
+
+.dock{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+ margin-top:35px;
+ padding-top:15px;
+ border-top:1px solid #444;
+}
+
+.status{
+ font-size:11px;
+ color:#aaa;
+ min-height:20px;
+ margin:12px 0;
+}
+
+.export{
+ width:100%;
+ margin-top:10px;
+}
+
+.footer{
+ color:#777;
+ font-size:10px;
+ text-align:center;
+ margin:25px 0 15px;
+}
+
+hr{
+ border:0;
+ border-top:1px solid #444;
+ margin:22px 0;
+}
+
+@media(min-width:700px){
+ main{
+  max-width:850px;
+  margin:auto;
+ }
+ .layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:start;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">copy / type icons</div>
+ <div class="version">ASCII ICON GENERATOR</div>
+</header>
+
+<main>
+
+<div class="layout">
+
+<section>
+
+<h2>01 / Text</h2>
+
+<textarea id="source" spellcheck="false"
+ autocapitalize="off" autocomplete="off"
+ autocorrect="off">Co
+py</textarea>
+
+<div class="info">
+ <span id="dimensions">2 × 2</span>
+ <span id="characterCount">4 Positionen</span>
+</div>
+
+<h2>02 / Farbe</h2>
+
+<div class="controls">
+
+<button class="colorButton" id="colorButton"
+ aria-label="Farbe wählen">
+ <div id="colorSwatch"></div>
+</button>
+
+<input type="color" id="colorInput" value="#ffffff">
+
+<div class="spacer"></div>
+
+<button id="invert">Invertieren</button>
+
+</div>
+
+<div class="controls">
+ <button id="black">Schwarz</button>
+ <button id="white">Weiß</button>
+ <button id="gold">Gold</button>
+ <button id="blue">Blau</button>
+</div>
+
+<h2>03 / Icon</h2>
+
+<div class="previewWrap">
+ <canvas id="previewIcon" width="1024" height="1024"></canvas>
+</div>
+
+<div id="gridInfo">2 × 2 Zeichenraster</div>
+
+<button class="export primary" id="export">
+ EXPORT / ICON-PAKET
+</button>
+
+<div class="status" id="status">Bereit.</div>
+
+</section>
+
+<section>
+
+<h2>04 / Home Screen Preview</h2>
+
+<div class="phone">
+
+<div class="phoneTop">
+ 19:41
+</div>
+
+<div class="phoneGrid">
+
+<div class="app">
+ <div class="dummy d1">◉</div>
+ <span>Fotos</span>
+</div>
+
+<div class="app">
+ <div class="dummy d2">✉</div>
+ <span>Mail</span>
+</div>
+
+<div class="app">
+ <div class="dummy d3">☼</div>
+ <span>Wetter</span>
+</div>
+
+<div class="app">
+ <div class="dummy d4">♫</div>
+ <span>Musik</span>
+</div>
+
+<div class="app">
+ <div class="dummy d5">⌖</div>
+ <span>Karten</span>
+</div>
+
+<div class="app">
+ <div class="dummy d6">▦</div>
+ <span>Kalender</span>
+</div>
+
+<div class="app">
+ <div class="dummy d7">◈</div>
+ <span>Dateien</span>
+</div>
+
+<div class="app">
+ <canvas id="homeIcon" width="1024" height="1024"></canvas>
+ <span>type icon</span>
+</div>
+
+<div class="app">
+ <div class="dummy d8">◎</div>
+ <span>Kamera</span>
+</div>
+
+<div class="app">
+ <div class="dummy d2">⌕</div>
+ <span>Suche</span>
+</div>
+
+<div class="app">
+ <div class="dummy d3">▤</div>
+ <span>Notizen</span>
+</div>
+
+<div class="app">
+ <div class="dummy d4">⌘</div>
+ <span>Einstellungen</span>
+</div>
+
+</div>
+
+<div class="dock">
+ <div class="dummy d5">☎</div>
+ <div class="dummy d6">✉</div>
+ <div class="dummy d2">◎</div>
+ <div class="dummy d3">♫</div>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<hr>
+
+<div class="footer">
+ COPY / TYPE ICONS · TEXT BECOMES FORM
+</div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const source=$("source");
+const preview=$("previewIcon");
+const home=$("homeIcon");
+const colorInput=$("colorInput");
+
+let foreground="#ffffff";
+let background="#000000";
+let invert=false;
+
+function getGrid(){
+
+ // Zeilenumbrüche bleiben erhalten.
+ // Leere Zeilen werden nicht entfernt.
+ const lines=source.value.replace(/\r\n?/g,"\n").split("\n");
+
+ const n=Math.max(1,lines.length);
+
+ // Anzahl Zeichen je Zeile = Anzahl Zeilen.
+ // Kurze Zeilen werden rechts mit Leerzeichen ergänzt.
+ // Lange Zeilen werden auf n Zeichen begrenzt.
+ const rows=lines.map(line=>{
+  const chars=Array.from(line);
+  return chars.slice(0,n).concat(
+   Array(Math.max(0,n-chars.length)).fill(" ")
+  );
+ });
+
+ return {n,rows};
+}
+
+function drawIcon(canvas,size=1024){
+
+ const {n,rows}=getGrid();
+
+ canvas.width=size;
+ canvas.height=size;
+
+ const ctx=canvas.getContext("2d");
+
+ const fg=invert?background:foreground;
+ const bg=invert?foreground:background;
+
+ ctx.clearRect(0,0,size,size);
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,size,size);
+
+ // Monospace-Raster mit exakt gleichen Zellen.
+ const cell=size/n;
+
+ // Automatische Schriftgröße.
+ // Die Glyphen bleiben innerhalb der jeweiligen Zelle.
+ const fontSize=cell*0.88;
+
+ ctx.font="400 "+fontSize+"px monospace";
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.fillStyle=fg;
+
+ for(let y=0;y<n;y++){
+  for(let x=0;x<n;x++){
+
+   const char=rows[y][x];
+
+   // Leerzeichen werden als leere Zellen erhalten.
+   if(char===" ")continue;
+
+   ctx.fillText(
+    char,
+    x*cell+cell/2,
+    y*cell+cell/2,
+    cell*0.96
+   );
+  }
+ }
+
+ return {n};
+}
+
+function update(){
+
+ const {n}=drawIcon(preview);
+ drawIcon(home);
+
+ $("dimensions").textContent=n+" × "+n;
+ $("characterCount").textContent=(n*n)+" Positionen";
+ $("gridInfo").textContent=
+  n+" × "+n+" Zeichenraster · "+Math.round(88/n*100)/100+"% Zellhöhe";
+
+ $("colorSwatch").style.background=foreground;
+}
+
+source.addEventListener("input",update);
+
+$("colorButton").onclick=()=>colorInput.click();
+
+colorInput.addEventListener("input",()=>{
+ foreground=colorInput.value;
+ update();
+});
+
+function setColor(c){
+ foreground=c;
+ colorInput.value=c;
+ update();
+}
+
+$("black").onclick=()=>setColor("#000000");
+$("white").onclick=()=>setColor("#ffffff");
+$("gold").onclick=()=>setColor("#e5b84b");
+$("blue").onclick=()=>setColor("#6386b2");
+
+$("invert").onclick=()=>{
+ invert=!invert;
+ update();
+};
+
+function canvasBlob(canvas){
+ return new Promise((resolve,reject)=>{
+  canvas.toBlob(blob=>{
+   if(blob)resolve(blob);
+   else reject(new Error("PNG konnte nicht erstellt werden."));
+  },"image/png");
+ });
+}
+
+async function addPNG(zip,name,canvas){
+ zip.file(name,await canvasBlob(canvas));
+}
+
+function makeCanvas(size){
+ const c=document.createElement("canvas");
+ c.width=size;
+ c.height=size;
+ drawIcon(c,size);
+ return c;
+}
+
+function makeSplash(width,height){
+ const c=document.createElement("canvas");
+ c.width=width;
+ c.height=height;
+
+ const ctx=c.getContext("2d");
+
+ const bg=invert?foreground:background;
+ const fg=invert?background:foreground;
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,width,height);
+
+ const iconSize=Math.min(width,height)*0.28;
+ const icon=makeCanvas(1024);
+
+ const x=(width-iconSize)/2;
+ const y=(height-iconSize)/2;
+
+ ctx.drawImage(icon,x,y,iconSize,iconSize);
+
+ ctx.fillStyle=fg;
+ ctx.font="bold "+Math.round(width*0.035)+"px Arial";
+ ctx.textAlign="center";
+
+ ctx.fillText(
+  "type icons",
+  width/2,
+  y+iconSize+height*0.055
+ );
+
+ return c;
+}
+
+async function exportIcons(){
+
+ if(typeof JSZip==="undefined"){
+  throw new Error("ZIP-Bibliothek nicht geladen. Internetverbindung prüfen.");
+ }
+
+ const zip=new JSZip();
+
+ const status=$("status");
+ status.textContent="Icon-Paket wird erstellt ...";
+
+ // Haupticon
+ await addPNG(zip,"ios/AppIcon-1024.png",makeCanvas(1024));
+
+ // iOS Größen
+ const ios=[
+  20,29,40,58,60,76,80,87,120,152,167,
+  180,256,512,1024
+ ];
+
+ for(const size of ios){
+  await addPNG(
+   zip,
+   "ios/icon-"+size+".png",
+   makeCanvas(size)
+  );
+ }
+
+ // Android Launcher Icons
+ const android=[
+  48,72,96,144,192,256,384,512
+ ];
+
+ for(const size of android){
+  await addPNG(
+   zip,
+   "android/mipmap-"+size+"/ic_launcher.png",
+   makeCanvas(size)
+  );
+ }
+
+ // Android Adaptive Icon Foreground
+ // Transparenter Hintergrund, zentrierter Inhalt.
+ const fgCanvas=document.createElement("canvas");
+ fgCanvas.width=1024;
+ fgCanvas.height=1024;
+
+ const fgCtx=fgCanvas.getContext("2d");
+ const icon=makeCanvas(1024);
+ fgCtx.drawImage(icon,0,0);
+
+ await addPNG(
+  zip,
+  "android/ic_launcher_foreground.png",
+  fgCanvas
+ );
+
+ // Adaptive Hintergrund
+ const bgCanvas=document.createElement("canvas");
+ bgCanvas.width=1024;
+ bgCanvas.height=1024;
+
+ const bgCtx=bgCanvas.getContext("2d");
+ bgCtx.fillStyle=invert?foreground:background;
+ bgCtx.fillRect(0,0,1024,1024);
+
+ await addPNG(
+  zip,
+  "android/ic_launcher_background.png",
+  bgCanvas
+ );
+
+ // Web / PWA
+ for(const size of [16,32,48,180,192,512]){
+  await addPNG(
+   zip,
+   "pwa/icon-"+size+".png",
+   makeCanvas(size)
+  );
+ }
+
+ // Splash
+ await addPNG(
+  zip,
+  "splash/ios-splash.png",
+  makeSplash(1290,2796)
+ );
+
+ await addPNG(
+  zip,
+  "splash/android-splash.png",
+  makeSplash(1080,1920)
+ );
+
+ await addPNG(
+  zip,
+  "splash/tablet-splash.png",
+  makeSplash(2048,2732)
+ );
+
+ // Vorschau
+ await addPNG(zip,"preview/icon-preview.png",makeCanvas(1024));
+
+ const manifest={
+  name:"type icons",
+  short_name:"type icons",
+  display:"standalone",
+  background_color:background,
+  theme_color:background,
+  icons:[
+   {
+    src:"../pwa/icon-192.png",
+    sizes:"192x192",
+    type:"image/png"
+   },
+   {
+    src:"../pwa/icon-512.png",
+    sizes:"512x512",
+    type:"image/png"
+   }
+  ]
+ };
+
+ zip.file(
+  "pwa/manifest.json",
+  JSON.stringify(manifest,null,2)
+ );
+
+ zip.file("README.txt",
+`COPY / TYPE ICONS
+
+Exportierte Icon-Dateien
+
+ios/
+  AppIcon-1024.png
+  icon-*.png
+
+android/
+  Launcher Icons
+  Adaptive Foreground
+  Adaptive Background
+
+pwa/
+  PWA Icons
+  manifest.json
+
+splash/
+  iOS Splash
+  Android Splash
+  Tablet Splash
+
+Hinweis:
+Die Dateien sind PNG-Grafiken.
+Die tatsächliche Einbindung in Xcode bzw.
+Android Studio erfolgt über die jeweiligen
+Asset-Kataloge und Projektkonfigurationen.
+`);
+
+ status.textContent="ZIP wird heruntergeladen ...";
+
+ const blob=await zip.generateAsync({
+  type:"blob",
+  compression:"DEFLATE",
+  compressionOptions:{level:5}
+ });
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download="type-icons-export.zip";
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+
+ status.textContent="Export fertig · "+(blob.size/1024/1024).toFixed(2)+" MB";
+}
+
+$("export").onclick=async()=>{
+ const button=$("export");
+ button.disabled=true;
+
+ try{
+  await exportIcons();
+ }catch(e){
+  $("status").textContent="Fehler: "+e.message;
+ }finally{
+  button.disabled=false;
+ }
+};
+
+update();
+</script>
+
+</body>
+</html>
